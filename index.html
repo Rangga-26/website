@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport dioptimalkan khusus untuk layar Mobile Touchscreen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Telematics Mobile System</title>
+
+  <!-- Leaflet CSS & FontAwesome Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- App Style -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Mobile Bar -->
+  <header class="mobile-header">
+    <div class="header-brand">
+      <i class="fa-solid fa-location-arrow icon-pulse"></i>
+      <span>Telematics Mobile</span>
+    </div>
+    <div class="header-status" id="mqttStatus">
+      <span class="status-dot offline"></span>
+      <span class="status-text">Connecting</span>
+    </div>
+  </header>
+
+  <!-- Container Utama Peta -->
+  <main class="map-container">
+    <div id="map"></div>
+
+    <!-- Floating Action Buttons (FAB) Mobile -->
+    <div class="fab-group">
+      <button class="fab-btn" id="btnRecenter" title="Center Map">
+        <i class="fa-solid fa-crosshairs"></i>
+      </button>
+      <button class="fab-btn" id="btnTogglePath" title="Toggle Trail">
+        <i class="fa-solid fa-route"></i>
+      </button>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Sheet (Sliding Panel Telemetry) -->
+  <div class="bottom-sheet" id="bottomSheet">
+    <!-- Drag Handle untuk Swipe/Click Expand -->
+    <div class="sheet-handle-wrapper" id="sheetHandle">
+      <div class="sheet-handle"></div>
+    </div>
+
+    <!-- Collapsed Header Stats (Selalu Terlihat di Mobile) -->
+    <div class="quick-stats">
+      <div class="stat-box">
+        <span class="stat-label">Kecepatan</span>
+        <div class="stat-value-large" id="quickSpeed">0.0 <small>km/h</small></div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Status GPS</span>
+        <span class="badge badge-warning" id="quickGpsStatus">No Fix</span>
+      </div>
+    </div>
+
+    <!-- Expanded Details Section (Terbuka Saat Panel Ditarik) -->
+    <div class="sheet-content">
+      
+      <!-- Grid Metrik Telemetri -->
+      <div class="telemetry-grid">
+        <div class="telemetry-card">
+          <i class="fa-solid fa-satellite card-icon"></i>
+          <div class="card-data">
+            <span class="card-label">Satelit</span>
+            <span class="card-value" id="valSatellites">0</span>
+          </div>
+        </div>
+
+        <div class="telemetry-card">
+          <i class="fa-solid fa-mountain card-icon"></i>
+          <div class="card-data">
+            <span class="card-label">Ketinggian</span>
+            <span class="card-value" id="valAltitude">0.0 m</span>
+          </div>
+        </div>
+
+        <div class="telemetry-card">
+          <i class="fa-solid fa-compass card-icon"></i>
+          <div class="card-data">
+            <span class="card-label">Arah (Heading)</span>
+            <span class="card-value" id="valHeading">0°</span>
+          </div>
+        </div>
+
+        <div class="telemetry-card">
+          <i class="fa-solid fa-clock card-icon"></i>
+          <div class="card-data">
+            <span class="card-label">Waktu (UTC)</span>
+            <span class="card-value-sm" id="valTimestamp">--:--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Koordinat -->
+      <div class="coords-box">
+        <div class="coord-item">
+          <span>LAT:</span> <strong id="valLat">-0.000000</strong>
+        </div>
+        <div class="coord-item">
+          <span>LNG:</span> <strong id="valLng">0.000000</strong>
+        </div>
+      </div>
+
+      <!-- System Log Console -->
+      <div class="mobile-log-box">
+        <div class="log-title"><i class="fa-solid fa-terminal"></i> Activity Log</div>
+        <div class="log-content" id="logConsole">
+          <div class="log-item info">[SYS] Telematics Mobile Started.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Dependencies -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  
+  <!-- App JS -->
+  <script src="app.js"></script>
+</body>
+</html>
